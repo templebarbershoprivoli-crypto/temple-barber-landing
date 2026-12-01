@@ -1,0 +1,311 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero.avif';
+import gallery1 from '../assets/gallery/gallery1.webp'
+import gallery2 from '../assets/gallery/gallery2.webp'
+import gallery3 from '../assets/gallery/gallery3.webp'
+import gallery4 from '../assets/gallery/gallery4.webp'
+import gallery5 from '../assets/gallery/gallery5.webp'
+import gallery6 from '../assets/gallery/gallery6.webp'
+import teamPhoto from '../assets/team_1.jpg'
+import CTASection from '../components/CTASection.astro';
+import { shop, waLink } from '../data/shop';
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(shop.mapsQuery)}&output=embed`;
+const galleryLabels = ['Taglio', 'Barba', 'Taglio e barba', 'Sfumatura', 'Dettagli', 'Il salone'];
+---
+
+<Layout title="Temple Barbershop Rivoli | Barbiere a Rivoli, prenota online">
+	<main>
+		<!-- Hero Section -->
+		<section class="min-h-screen flex flex-col md:grid md:grid-cols-2">
+			<!-- Hero Image (Left/Top) -->
+			<div class="relative h-[70vh] md:h-screen w-full overflow-hidden group">
+				<Image
+					src={heroImage}
+					alt="Temple Barbershop Rivoli"
+					class="absolute inset-0 w-full h-full object-cover animate-slow-zoom"
+					widths={[640, 768, 1024, 1280, 1600, 1920]}
+					sizes="(max-width: 768px) 100vw, 50vw"
+					loading="eager"
+					fetchpriority="high"
+				/>
+				<div
+					class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent md:bg-black/20"
+				>
+				</div>
+                
+                <!-- Mobile Title Overlay -->
+				<div class="absolute bottom-24 left-0 w-full px-6 text-center md:hidden z-10">
+					<h1 class="flex flex-col items-center font-black uppercase tracking-tighter leading-[0.85] text-white Drop-shadow-2xl">
+                        <span class="text-6xl mb-1">Il tuo</span>
+                        <span class="text-6xl text-luxury-gold mb-1">taglio,</span>
+                        <span class="text-5xl">senza attese.</span>
+					</h1>
+				</div>
+			</div>
+
+			<!-- Hero Content (Right/Bottom) -->
+			<div class="flex flex-col justify-center px-6 pb-12 -mt-16 pt-16 rounded-t-[2.5rem] md:rounded-none md:mt-0 md:pt-20 md:p-20 bg-black relative z-20 text-center md:text-left shadow-[0_-10px_40px_rgba(0,0,0,0.8)]">
+                <!-- Desktop Title -->
+				<h1
+					class="hidden md:flex flex-col font-black uppercase tracking-tighter leading-[0.85] mb-10 text-white"
+				>
+					<span class="text-[clamp(3.5rem,6vw,7rem)] animate-fade-in-up">Il tuo</span>
+					<span class="text-[clamp(3.5rem,6vw,7rem)] text-luxury-gold animate-fade-in-up delay-100 ml-16">taglio,</span>
+					<span class="text-[clamp(2.5rem,4.5vw,5rem)] animate-fade-in-up delay-200">senza attese.</span>
+				</h1>
+
+				<p
+					class="text-neutral-400 text-lg md:text-xl max-w-md mx-auto md:mx-0 mb-10 font-light leading-relaxed animate-fade-in-up delay-300"
+				>
+					{shop.subtitle}
+				</p>
+
+				<div class="flex flex-col gap-8 animate-fade-in-up delay-500 items-center md:items-start">
+                    <!-- Standard CTA Button -->
+					<a
+						href={shop.bookingUrl}
+						class="group relative inline-flex items-center justify-center px-8 py-4 bg-luxury-gold text-black font-black uppercase tracking-widest text-sm overflow-hidden transition-transform hover:scale-105 w-full md:w-fit"
+						>
+                        <span class="relative z-10 group-hover:text-black transition-colors">Prenota ora</span>
+                        <div class="absolute inset-0 bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out"></div>
+					</a>
+                    
+                    <!-- Simple Open Now Indicator -->
+					<div class="flex items-center gap-3 mt-2">
+						<span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+						<span class="text-neutral-400 text-xs font-bold uppercase tracking-widest">
+                            Conferma e promemoria su WhatsApp
+                        </span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Servizi -->
+		<section id="servizi" class="py-24 px-6 bg-black border-t border-white/10">
+			<div class="max-w-4xl mx-auto">
+				<h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter mb-6 text-center text-white">Servizi</h2>
+				<p class="text-center text-neutral-400 mb-16">Scegli il servizio, il giorno e l'orario. Il resto lo facciamo noi.</p>
+				<ul class="divide-y divide-white/10 border-y border-white/10">
+					{shop.services.map((s, i) => (
+						<li class={`group flex items-center justify-between gap-6 py-7 reveal delay-${(i % 3) * 100}`}>
+							<div>
+								<h3 class="text-2xl md:text-3xl font-black uppercase tracking-tight text-white group-hover:text-luxury-gold transition-colors">{s.name}</h3>
+								<p class="text-sm text-neutral-500 mt-1">{s.desc}</p>
+							</div>
+							<div class="text-right shrink-0">
+								<span class="block text-2xl font-black text-white">{s.price}</span>
+								<span class="block text-xs font-mono text-neutral-500 mt-1">{s.duration}</span>
+							</div>
+						</li>
+					))}
+				</ul>
+				<div class="text-center mt-14">
+					<a href={shop.bookingUrl} class="inline-block px-10 py-4 bg-luxury-gold text-black font-black uppercase tracking-widest text-sm hover:bg-white transition-colors">Prenota un servizio</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Social Proof / Gallery -->
+		<section
+			id="galleria"
+			class="py-20 bg-black border-t border-white/5 overflow-hidden"
+		>
+			<div
+				class="max-w-7xl mx-auto px-6 mb-12 flex justify-between items-end"
+			>
+				<h2
+					class="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white"
+				>
+					Galleria
+				</h2>
+				<a
+					href={shop.instagram} target="_blank" rel="noopener noreferrer"
+					class="hidden md:block text-sm uppercase tracking-widest hover:text-luxury-gold transition-colors"
+				>
+					{shop.instagramHandle} su Instagram
+				</a>
+			</div>
+
+			<!-- Bento Grid Gallery -->
+			<div
+				class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px] md:auto-rows-[300px]"
+			>
+				<!-- 1. Large Item (2x2) -->
+				<div
+					class="col-span-2 row-span-2 group relative overflow-hidden bg-neutral-900 reveal zoom-in"
+				>
+					<Image
+						src={gallery1}
+						alt={galleryLabels[0]}
+						class="w-full h-full object-cover grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700 ease-out scale-100 group-hover:scale-105"
+					/>
+					<div
+						class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+					>
+						<span
+							class="text-luxury-gold tracking-widest uppercase font-bold text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+							>{galleryLabels[0]}</span
+						>
+					</div>
+				</div>
+
+				<!-- 2. Standard Item (Top Right 1) -->
+				<div
+					class="col-span-1 row-span-1 group relative overflow-hidden bg-neutral-900 reveal delay-100"
+				>
+					<Image
+						src={gallery2}
+						alt={galleryLabels[1]}
+						class="w-full h-full object-cover grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700 ease-out scale-100 group-hover:scale-105"
+					/>
+					<div
+						class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+					>
+						<span
+							class="text-luxury-gold tracking-widest uppercase font-bold text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+							>{galleryLabels[1]}</span
+						>
+					</div>
+				</div>
+
+				<!-- 3. Standard Item (Top Right 2) -->
+				<div
+					class="col-span-1 row-span-1 group relative overflow-hidden bg-neutral-900 reveal delay-200"
+				>
+					<Image
+						src={gallery3}
+						alt={galleryLabels[2]}
+						class="w-full h-full object-cover grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700 ease-out scale-100 group-hover:scale-105"
+					/>
+					<div
+						class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+					>
+						<span
+							class="text-luxury-gold tracking-widest uppercase font-bold text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+							>{galleryLabels[2]}</span
+						>
+					</div>
+				</div>
+
+				<!-- 4. Wide Item (Middle Right) -->
+				<div
+					class="col-span-2 md:col-span-2 row-span-1 group relative overflow-hidden bg-neutral-900 reveal delay-200"
+				>
+					<Image
+						src={gallery4}
+						alt={galleryLabels[3]}
+						class="w-full h-full object-cover grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700 ease-out scale-100 group-hover:scale-105"
+					/>
+					<div
+						class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-center px-4"
+					>
+						<span
+							class="text-luxury-gold tracking-widest uppercase font-bold text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+							>{galleryLabels[3]}</span
+						>
+					</div>
+				</div>
+
+				<!-- 5. Wide Item (Bottom Left) -->
+				<div
+					class="col-span-2 md:col-span-2 row-span-1 group relative overflow-hidden bg-neutral-900 reveal delay-300"
+				>
+					<Image
+						src={gallery5}
+						alt={galleryLabels[4]}
+						class="w-full h-full object-cover grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700 ease-out scale-100 group-hover:scale-105"
+					/>
+					<div
+						class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-center px-4"
+					>
+						<span
+							class="text-luxury-gold tracking-widest uppercase font-bold text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+							>{galleryLabels[4]}</span
+						>
+					</div>
+				</div>
+
+				<!-- 6. Wide Item (Bottom Right) -->
+				<div
+					class="col-span-2 md:col-span-2 row-span-1 group relative overflow-hidden bg-neutral-900 reveal delay-300"
+				>
+					<Image
+						src={gallery6}
+						alt={galleryLabels[5]}
+						class="w-full h-full object-cover grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700 ease-out scale-100 group-hover:scale-105"
+					/>
+					<div
+						class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-center px-4"
+					>
+						<span
+							class="text-luxury-gold tracking-widest uppercase font-bold text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+							>{galleryLabels[5]}</span
+						>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Chi siamo -->
+		<section id="chi-siamo" class="py-20 px-6 bg-black border-t border-white/5">
+			<div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+				<div class="aspect-[4/5] overflow-hidden bg-neutral-900 reveal">
+					<Image src={teamPhoto} alt={shop.team[0].name} class="w-full h-full object-cover" />
+				</div>
+				<div class="reveal delay-100">
+					<p class="text-luxury-gold uppercase tracking-[0.3em] text-sm font-bold mb-4">Chi siamo</p>
+					<h2 class="text-5xl md:text-6xl font-black uppercase tracking-tighter text-white mb-8">Da Temple conta il dettaglio.</h2>
+					<p class="text-neutral-400 text-lg leading-relaxed mb-8">Tagli, sfumature e barba curati uno per uno, a Rivoli. Entri, ti siedi, esci come volevi.</p>
+					{shop.team.map((m) => (
+						<div class="border-l-2 border-luxury-gold/40 pl-5 mb-6">
+							<h3 class="text-2xl font-black uppercase text-white">{m.name}</h3>
+							<p class="text-luxury-gold text-xs uppercase tracking-[0.2em] font-bold mb-2">{m.role}</p>
+							<p class="text-neutral-400 text-sm italic">{m.bio}</p>
+						</div>
+					))}
+					<a href={shop.instagram} target="_blank" rel="noopener noreferrer" class="text-sm font-bold uppercase tracking-widest text-neutral-400 hover:text-white">{shop.instagramHandle}</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Recensioni (dato reale Google) -->
+		<section id="recensioni" class="py-24 px-6 bg-neutral-950 border-t border-white/5 text-center">
+			<p class="text-luxury-gold uppercase tracking-[0.3em] text-sm font-bold mb-6">Recensioni</p>
+			<div class="text-7xl md:text-8xl font-black text-white">{shop.google.rating}<span class="text-luxury-gold">★</span></div>
+			<p class="text-neutral-400 mt-4 mb-10">{shop.google.count} recensioni su Google</p>
+			<a href={shop.google.reviewsUrl} target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3 border border-white/20 text-white text-sm font-bold uppercase tracking-widest hover:border-luxury-gold hover:text-luxury-gold transition-colors">Leggi e lascia una recensione</a>
+		</section>
+
+        <!-- CTA Section -->
+        <CTASection />
+
+		<!-- Contatti -->
+		<section id="contatti" class="py-20 px-6 bg-neutral-900 border-t border-white/5">
+			<div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
+				<div>
+					<h2 class="text-4xl font-bold text-luxury-gold uppercase tracking-tighter mb-8">Dove siamo</h2>
+					<p class="text-xl text-neutral-300 mb-8 font-light">
+						{shop.address.street}<br />
+						{shop.address.cap} {shop.address.city}
+					</p>
+					<ul class="mb-8 space-y-2 text-neutral-400">
+						{shop.hours.map((h) => (<li class="flex justify-between max-w-xs"><span>{h.days}</span><span class="text-white font-mono">{h.time}</span></li>))}
+					</ul>
+					<div class="space-y-4">
+						<a href={waLink} target="_blank" rel="noopener noreferrer" class="block text-2xl font-mono text-white hover:text-luxury-gold transition-colors">WhatsApp {shop.phoneDisplay}</a>
+						<a href={shop.instagram} target="_blank" rel="noopener noreferrer" class="block text-lg text-neutral-500 hover:text-white transition-colors">{shop.instagramHandle}</a>
+					</div>
+				</div>
+				<div class="h-[340px] bg-neutral-800 relative grayscale hover:grayscale-0 transition-all duration-500">
+					<iframe title="Mappa Temple Barbershop Rivoli" src={mapSrc} width="100%" height="100%" style="border:0;" loading="lazy" class="absolute inset-0 w-full h-full"></iframe>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
