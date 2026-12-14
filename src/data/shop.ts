@@ -9,7 +9,7 @@ export const shop = {
     'Temple Barbershop, Rivoli. Prenota in un minuto, scegli giorno e orario: ti ricordiamo noi l’appuntamento su WhatsApp.',
 
   // Link alla pagina di prenotazione di Pronto (DA CONFERMARE quando Pronto è online)
-  bookingUrl: 'https://prenota.templebarbershop.it',
+  bookingUrl: 'https://temple.milk-studio.it/book/temple-barbershop-rivoli',
 
   address: {
     street: 'Corso XXV Aprile 12/8',
